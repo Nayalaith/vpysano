@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f5ee">
+<meta name="description" content="Вписано — исследовательская модель для редактирования кириллических надписей на изображениях. Примеры и результаты русского OCR-бенчмарка.">
+<title>Вписано — редактирование текста на изображениях</title>
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="main.js" defer></script>
+</head>
+<body>
+<header class="shell top">
+  <a class="brand" href="#top"><span class="mark" aria-hidden="true">В</span> Вписано</a>
+  <nav aria-label="Разделы"><a href="#examples">Примеры</a><a href="#method">Метод</a><a href="#benchmark">Бенчмарк</a><a href="#real-examples">Реальные фото</a></nav>
+</header>
+<main id="top">
+<section class="shell hero">
+  <div class="hero-copy">
+    <p class="kicker"><span></span> Исследовательский проект</p>
+    <h1>Вписано<span>.</span></h1>
+    <p class="hero-line">Другая надпись.<br>Та же сцена.</p>
+    <p class="intro">Меняем русский текст на фотографиях с учётом перспективы, освещения и фактуры поверхности.</p>
+  </div>
+</section>
+<section class="shell showcase" id="examples" aria-label="Редактирование сгенерированных сцен">
+  <div class="showcase-head">
+    <div><h2 id="scene-title">Розовый неон</h2><p>Сгенерированный исходник и два результата «Вписано».</p></div>
+    <div class="pills scene-pills" id="scene-pills" aria-label="Выбор сцены"></div>
+  </div>
+  <div class="pills frame-pills" id="frame-pills" aria-label="Выбор кадра"></div>
+  <div class="frame-grid" id="scene-frames" data-frame="1">
+    <figure class="scene-frame"><img src="assets/feature-neon-before.webp" width="512" height="512" alt="Розовый неон с надписью «ЦВЕТЫ»"><figcaption><span>Исходник</span><strong>ЦВЕТЫ</strong></figcaption></figure>
+    <figure class="scene-frame"><img src="assets/feature-neon-01.webp" width="512" height="512" alt="Розовый неон с надписью «ИСКРА»"><figcaption><span>Вариант 1</span><strong>ИСКРА</strong></figcaption></figure>
+    <figure class="scene-frame"><img src="assets/feature-neon-04.webp" width="512" height="512" alt="Розовый неон с надписью «ВЕСНА»"><figcaption><span>Вариант 2</span><strong>ВЕСНА</strong></figcaption></figure>
+  </div>
+</section>
+<section class="method" id="method"><div class="shell section">
+  <div class="section-head"><div><p class="kicker"><span></span> Редактирование по глифам</p><h2>От рамки до надписи</h2></div><p>Адаптер FLUX.2 Klein получает фотографию с закрашенной областью и отдельное изображение букв. Глифы передают форму и положение нового текста.</p></div>
+  <div class="steps">
+    <figure><img src="assets/borsch-before.webp" alt="Исходная фотография бутылок" loading="lazy"><figcaption>Исходное фото</figcaption></figure>
+    <figure><img src="assets/borsch-masked.webp" alt="На этикетке закрашена область редактирования" loading="lazy"><figcaption>Область замены</figcaption></figure>
+    <figure><img src="assets/borsch-glyph.webp" alt="Глифы целевой строки БОРЩ ДОМАШНИЙ" loading="lazy"><figcaption>Глифы нового текста</figcaption></figure>
+    <figure><img src="assets/borsch-after.webp" alt="На этикетке появилось БОРЩ ДОМАШНИЙ" loading="lazy"><figcaption>Результат модели</figcaption></figure>
+  </div>
+</div></section>
+<section class="shell section" id="benchmark">
+  <div class="section-head"><div><p class="kicker"><span></span> Русский бенчмарк</p><h2>Что прочитал OCR</h2></div><p>На снимках из RusTitW и Yandex OCR модель восстанавливает надписи в заданных рамках. Строки проверяет Metrika PP-OCRv6.</p></div>
+  <div class="stats"><div><strong>861</strong><span>фотография</span></div><div><strong>1 073</strong><span>текстовые рамки</span></div><div><strong>84,9%</strong><span>точных совпадений у «Вписано»</span></div></div>
+  <div class="board">
+    <div class="pills" id="metrics" aria-label="Метрика сравнения"></div>
+    <p id="metric-description" class="metric-description"></p>
+    <div id="chart" class="chart" aria-live="polite"></div>
+    <details><summary>Методика сравнения</summary><p>Sen.ACC и NED рассчитаны на одних и тех же 1 073 рамках. Входные условия различаются по моделям. Kandinsky получает закрашенную фотографию и инструкцию без глифов. Оригинальный FLUX-Text использует штатный режим word fill и другой набор параметров генерации. LPIPS и FID сравнивают результаты с исходными фотографиями.</p><p><a href="https://github.com/Nayalaith/vpysano">Репозиторий и протокол оценки</a></p></details>
+  </div>
+</section>
+<section class="shell section" id="real-examples">
+  <div class="section-head"><div><p class="kicker"><span></span> Примеры</p><h2>На реальных фото</h2></div><p>В каждой паре указано, где меняли текст и какую надпись задали модели. Нажмите на карточку, чтобы увеличить оба кадра.</p></div>
+  <div class="pills" id="filters" aria-label="Фильтр примеров"></div>
+  <div class="gallery" id="gallery"></div>
+</section>
+</main>
+<footer class="shell footer"><a class="brand" href="#top"><span class="mark" aria-hidden="true">В</span> Вписано</a><span><a href="https://github.com/Nayalaith">Laith Nayal</a> · <a href="https://github.com/outrun32">Yakov Saparov</a> · <a href="https://github.com/kzGarifullin">Kamil Garifullin</a> · <a href="https://github.com/kuznetsoffandrey">Andrey Kuznetsov</a> · <a href="https://github.com/ai-alanov">Aibek Alanov</a></span></footer>
+<dialog id="viewer" aria-labelledby="viewer-title"><form method="dialog"><button aria-label="Закрыть">×</button></form><div class="viewer-frames"><figure id="viewer-original"><img alt=""><figcaption>Исходник</figcaption></figure><figure><img id="viewer-img" alt=""><figcaption>Результат</figcaption></figure></div><p id="viewer-title"></p></dialog>
+</body>
+</html>
