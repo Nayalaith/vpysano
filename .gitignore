@@ -1,0 +1,23 @@
+*.pyc
+__pycache__/
+.pytest_cache/
+*.safetensors
+*.pt
+*.pth
+
+.DS_Store
+
+# Local datasets, model assets, and generated outputs
+/data/
+checkpoints/
+outputs/
+samples/
+samples_*/
+eval_results/
+font/*.ttf
+font/*.otf
+!font/Arial_Unicode.ttf
+!font/NOTICE.md
+runs*/
+wandb/
+debug_latents/

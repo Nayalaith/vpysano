@@ -1,0 +1,73 @@
+# English training configuration. Replace /path/to values locally.
+dtype: bfloat16
+flux_path: black-forest-labs/FLUX.2-klein-base-9B
+model:
+  vae_cache:
+    # Cache target-image VAE latents on disk and reuse them during training.
+    # false: encode on every use; all precompute settings are ignored.
+    # To enable caching, set enabled: true and add dir: /path/to/vae_cache.
+    enabled: false
+    # Only applies when enabled: true.
+    # true: populate missing cache entries before the first training step.
+    # false: populate entries as training first encounters each target image.
+    precompute: true
+    # Target images encoded per batch during precomputation (per GPU process).
+    # Smaller values reduce precomputation GPU memory use.
+    precompute_batch_size: 8
+
+train:
+  seed: 1024
+  # Effective batch: 8 images/GPU x 2 GPUs x accumulation 16 = 256 images.
+  accumulate_grad_batches: 16
+  dataloader_workers: 5
+  bucket_config:
+    512px:
+      # [sampling probability, batch size per GPU]
+      1: [1.0, 8]
+  dataset:
+    font_path: ./font/Arial_Unicode.ttf
+    allowed_languages: [Latin, English]
+    # Probability of replacing the glyph guide with a blank image.
+    drop_image_prob: 0.1
+    # Probability of dropping the text prompt.
+    drop_text_prob: 0.1
+    target_size: 512
+    # [annotation JSON, image directory, sampling fraction or image limit]
+    json_paths:
+      - [/path/to/english_annotations.json, /path/to/english_images, 1.0]
+    # Exclude images with watermark scores above this threshold.
+    wm_thresh: 0.5
+  gradient_checkpointing: true
+  lora_config:
+    init_lora_weights: gaussian
+    lora_alpha: 256
+    r: 256
+    target_modules: '(.*x_embedder|.*double_stream_modulation_img\.linear|.*(?<!single_)transformer_blocks\.[0-9]+\.attn\.to_q|.*(?<!single_)transformer_blocks\.[0-9]+\.attn\.to_k|.*(?<!single_)transformer_blocks\.[0-9]+\.attn\.to_v|.*(?<!single_)transformer_blocks\.[0-9]+\.attn\.to_out\.0|.*(?<!single_)transformer_blocks\.[0-9]+\.ff\.linear_out|.*single_stream_modulation\.linear|.*single_transformer_blocks\.[0-9]+\.attn\.to_qkv_mlp_proj|.*single_transformer_blocks\.[0-9]+\.attn\.to_out)'
+  # Set to null to disable ODM perceptual supervision.
+  odm_loss:
+    modelpath: /path/to/epoch_100.pt
+    # Optimizer update at which *_after component weights take effect.
+    w_loss_ramp_start: 15000
+    w_loss_f: 1
+    # Weights for the four spatial feature losses.
+    w_loss_1: 1
+    w_loss_1_after: 30.0
+    w_loss_2: 1
+    w_loss_2_after: 30.0
+    w_loss_3: 1
+    w_loss_3_after: 30.0
+    w_loss_4: 1
+    w_loss_4_after: 30.0
+  # Total optimizer updates; -1 means no step limit.
+  max_steps: -1
+  optimizer:
+    params:
+      lr: 1
+      use_bias_correction: true
+      safeguard_warmup: true
+      weight_decay: 0.01
+  # All intervals count completed optimizer updates; 0 disables an interval.
+  print_every_n_steps: 50
+  save_interval_optimizer_steps: 1000
+  scalar_log_interval: 50
+  save_path: runs

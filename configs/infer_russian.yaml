@@ -1,0 +1,21 @@
+# Russian inference configuration matching the released checkpoint.
+base_model: black-forest-labs/FLUX.2-klein-base-9B
+checkpoint: /path/to/russian_lora.safetensors
+language: russian
+dtype: bfloat16
+font_path: ./font/Arial_Unicode.ttf
+lora_config:
+  init_lora_weights: gaussian
+  lora_alpha: 256
+  r: 256
+  target_modules: '(.*x_embedder|.*double_stream_modulation_img\.linear|.*(?<!single_)transformer_blocks\.[0-9]+\.attn\.to_q|.*(?<!single_)transformer_blocks\.[0-9]+\.attn\.to_k|.*(?<!single_)transformer_blocks\.[0-9]+\.attn\.to_v|.*(?<!single_)transformer_blocks\.[0-9]+\.attn\.to_out\.0|.*(?<!single_)transformer_blocks\.[0-9]+\.ff\.linear_out|.*single_stream_modulation\.linear|.*single_transformer_blocks\.[0-9]+\.attn\.to_qkv_mlp_proj|.*single_transformer_blocks\.[0-9]+\.attn\.to_out)'
+
+generation:
+  # Images generated together per GPU; reduce if GPU memory is insufficient.
+  batch_size: 32
+  width: 512
+  height: 512
+  num_inference_steps: 50
+  guidance_scale: 4.0
+  # Each image starts from this seed.
+  seed: 42

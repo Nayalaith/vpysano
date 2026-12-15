@@ -1,0 +1,33 @@
+--extra-index-url https://download.pytorch.org/whl/cu124
+torch==2.5.1+cu124
+torchvision==0.20.1+cu124
+diffusers @ git+https://github.com/huggingface/diffusers.git@1fe688a651bc078326082b8927f8fbdd6cefeef0
+transformers==5.2.0
+accelerate==1.1.1
+safetensors==0.4.3
+lightning==2.2.4
+peft==0.18.1
+prodigyopt==1.1.2
+numpy==1.24.4
+PyYAML==6.0.3
+Pillow==10.4.0
+tqdm==4.67.1
+scikit-image==0.25.1
+opencv-python==4.10.0.84
+pandas==2.0.3
+dill==0.3.8
+pandarallel==1.6.5
+ujson==5.10.0
+tensorboard==2.18.0
+modelscope==1.23.0
+Levenshtein==0.26.1
+lpips==0.1.4
+pytorch-fid==0.3.0
+huggingface_hub==1.30.0
+tokenizers==0.22.2
+sentencepiece==0.2.0
+einops==0.7.0
+datasets==2.21.0
+scipy==1.15.0
+torchmetrics==1.6.1
+pytorch-lightning==2.6.1
