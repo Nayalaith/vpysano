@@ -13,7 +13,7 @@
 <body>
 <header class="shell top">
   <a class="brand" href="#top"><span class="mark" aria-hidden="true">В</span> Вписано</a>
-  <nav aria-label="Разделы"><a href="#examples">Примеры</a><a href="#method">Метод</a><a href="#benchmark">Бенчмарк</a><a href="#real-examples">Реальные фото</a></nav>
+  <nav aria-label="Разделы"><a href="#examples">Примеры</a><a href="#familiar-scenes">Пародии</a><a href="#method">Метод</a><a href="#benchmark">Бенчмарк</a><a href="#real-examples">Галерея</a></nav>
 </header>
 <main id="top">
 <section class="shell hero">
@@ -26,15 +26,82 @@
 </section>
 <section class="shell showcase" id="examples" aria-label="Редактирование сгенерированных сцен">
   <div class="showcase-head">
-    <div><h2 id="scene-title">Розовый неон</h2><p>Сгенерированный исходник и два результата «Вписано».</p></div>
+    <div><h2 id="scene-title">Розовый неон</h2><p>Выбери новую надпись и посмотри, как она вписалась в сцену.</p></div>
     <div class="pills scene-pills" id="scene-pills" aria-label="Выбор сцены"></div>
   </div>
-  <div class="pills frame-pills" id="frame-pills" aria-label="Выбор кадра"></div>
-  <div class="frame-grid" id="scene-frames" data-frame="1">
-    <figure class="scene-frame"><img src="assets/feature-neon-before.webp" width="512" height="512" alt="Розовый неон с надписью «ЦВЕТЫ»"><figcaption><span>Исходник</span><strong>ЦВЕТЫ</strong></figcaption></figure>
-    <figure class="scene-frame"><img src="assets/feature-neon-01.webp" width="512" height="512" alt="Розовый неон с надписью «ИСКРА»"><figcaption><span>Вариант 1</span><strong>ИСКРА</strong></figcaption></figure>
-    <figure class="scene-frame"><img src="assets/feature-neon-04.webp" width="512" height="512" alt="Розовый неон с надписью «ВЕСНА»"><figcaption><span>Вариант 2</span><strong>ВЕСНА</strong></figcaption></figure>
+  <div class="frame-grid">
+    <figure class="scene-frame">
+      <img id="scene-original" src="assets/feature-neon-before.webp" width="512" height="512" alt="Розовый неон с надписью «ЦВЕТЫ»">
+      <figcaption><span>Исходник</span><strong id="original-text">ЦВЕТЫ</strong></figcaption>
+    </figure>
+    <div class="scene-output">
+      <figure class="scene-frame">
+        <div class="scene-image">
+          <img id="scene-result" src="assets/feature-neon-01.webp" width="512" height="512" alt="Розовый неон с надписью «ИСКРА»">
+          <canvas id="scene-noise" width="512" height="512" aria-hidden="true"></canvas>
+        </div>
+        <figcaption><span>Результат «Вписано»</span><strong id="result-text" aria-live="polite">ИСКРА</strong></figcaption>
+      </figure>
+      <div class="pills text-pills" id="text-pills" aria-label="Новая надпись"></div>
+      <p class="demo-note">Анимация показывает переход к готовому результату модели.</p>
+    </div>
   </div>
+</section>
+<section class="meme-section" id="familiar-scenes">
+<div class="shell section">
+  <div class="section-head"><div><p class="kicker"><span></span> Пародии</p><h2>Знакомые кадры</h2></div><p>Три шуточные замены надписей. Нажми на кадр, чтобы открыть его в полном размере.</p></div>
+  <article class="meme-card">
+    <h3>Москва-Чилл</h3>
+    <p class="meme-text">Москва-Сити → Москва-Чилл</p>
+    <div class="meme-pair">
+      <figure>
+        <figcaption>Исходник</figcaption>
+        <a href="assets/meme-city-before.webp"><img src="assets/meme-city-before.webp" width="1280" height="852" loading="lazy" alt="Москва-Чилл. Исходное изображение"></a>
+        <img class="meme-detail" src="assets/meme-city-before-detail.webp" width="136" height="38" loading="lazy" alt="Москва-Чилл. Исходное изображение. Крупный план надписи">
+      </figure>
+      <figure>
+        <figcaption>Пародия · Вписано</figcaption>
+        <a href="assets/meme-city-after.webp"><img src="assets/meme-city-after.webp" width="1280" height="852" loading="lazy" alt="Москва-Сити → Москва-Чилл"></a>
+        <img class="meme-detail" src="assets/meme-city-after-detail.webp" width="167" height="80" loading="lazy" alt="Москва-Сити → Москва-Чилл. Крупный план надписи">
+      </figure>
+    </div>
+    <p class="meme-credit"><a href="https://commons.wikimedia.org/wiki/File:Moskva-City_D4.jpg">Mos.ru · Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Надпись изменена</p>
+  </article>
+  <article class="meme-card">
+    <h3>Домовой чат</h3>
+    <p class="meme-text">Можно выйти из чата дома и остаться жить в доме?</p>
+    <div class="meme-pair">
+      <figure>
+        <figcaption>Исходник</figcaption>
+        <a href="assets/meme-line-chat-before.webp"><img src="assets/meme-line-chat-before.webp" width="1200" height="675" loading="lazy" alt="Домовой чат. Исходное изображение"></a>
+        <img class="meme-detail" src="assets/meme-line-chat-before-detail.webp" width="227" height="85" loading="lazy" alt="Домовой чат. Исходное изображение. Крупный план надписи">
+      </figure>
+      <figure>
+        <figcaption>Пародия · Вписано</figcaption>
+        <a href="assets/meme-line-chat-after.webp"><img src="assets/meme-line-chat-after.webp" width="1200" height="725" loading="lazy" alt="Можно выйти из чата дома и остаться жить в доме?"></a>
+        <img class="meme-detail" src="assets/meme-line-chat-after-detail.webp" width="237" height="113" loading="lazy" alt="Можно выйти из чата дома и остаться жить в доме?. Крупный план надписи">
+      </figure>
+    </div>
+    <p class="meme-credit"><a href="https://novayagazeta.ru/articles/2023/12/14/gospodin-prezident-kogda-realnaia-rossiia-ne-budet-otlichatsia-ot-televizionnoi">Кадр «Россия 24» от 14 декабря 2023 года · «Новая газета»</a></p>
+  </article>
+  <article class="meme-card">
+    <h3>100% пупырка</h3>
+    <p class="meme-text">100% хлопок → 100% пупырка</p>
+    <div class="meme-pair">
+      <figure>
+        <figcaption>Исходник</figcaption>
+        <a href="assets/meme-wb-product.webp"><img src="assets/meme-wb-product.webp" width="1254" height="1254" loading="lazy" alt="100% пупырка. Исходное изображение"></a>
+        <img class="meme-detail" src="assets/meme-wb-product-detail.webp" width="433" height="153" loading="lazy" alt="100% пупырка. Исходное изображение. Крупный план надписи">
+      </figure>
+      <figure>
+        <figcaption>Пародия · Вписано</figcaption>
+        <a href="assets/meme-wb-bubble.webp"><img src="assets/meme-wb-bubble.webp" width="1254" height="1254" loading="lazy" alt="100% хлопок → 100% пупырка"></a>
+        <img class="meme-detail" src="assets/meme-wb-bubble-detail.webp" width="433" height="153" loading="lazy" alt="100% хлопок → 100% пупырка. Крупный план надписи">
+      </figure>
+    </div>
+    <p class="meme-credit">Сгенерированный исходник для карточки товара</p>
+  </article>
+</div>
 </section>
 <section class="method" id="method"><div class="shell section">
   <div class="section-head"><div><p class="kicker"><span></span> Редактирование по глифам</p><h2>От рамки до надписи</h2></div><p>Адаптер FLUX.2 Klein получает фотографию с закрашенной областью и отдельное изображение букв. Глифы передают форму и положение нового текста.</p></div>
@@ -56,9 +123,13 @@
   </div>
 </section>
 <section class="shell section" id="real-examples">
-  <div class="section-head"><div><p class="kicker"><span></span> Примеры</p><h2>На реальных фото</h2></div><p>В каждой паре указано, где меняли текст и какую надпись задали модели. Нажмите на карточку, чтобы увеличить оба кадра.</p></div>
+  <div class="section-head"><div><p class="kicker"><span></span> Примеры</p><h2>Примеры редактирования</h2></div><p>В каждой паре указано, где меняли текст и какую надпись задали модели. Нажмите на карточку, чтобы увеличить оба кадра.</p></div>
   <div class="pills" id="filters" aria-label="Фильтр примеров"></div>
   <div class="gallery" id="gallery"></div>
+  <details><summary>Источники фотографий упаковок</summary>
+    <p>Фото банки кваса — Gonzosft, Wikimedia Commons. Обрезка и редактирование надписи. <a href="https://commons.wikimedia.org/wiki/File:Kvass-ochakovskiy.jpg">Оригинал</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/de/">CC BY-SA 3.0 DE</a></p>
+    <p>Фото пакета сахара — Демьянюк Евгений, Wikimedia Commons. Масштабирование и редактирование надписи. <a href="https://commons.wikimedia.org/wiki/File:Russian_sugar.jpg">Оригинал</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p>
+  </details>
 </section>
 </main>
 <footer class="shell footer"><a class="brand" href="#top"><span class="mark" aria-hidden="true">В</span> Вписано</a><span><a href="https://github.com/Nayalaith">Laith Nayal</a> · <a href="https://github.com/outrun32">Yakov Saparov</a> · <a href="https://github.com/kzGarifullin">Kamil Garifullin</a> · <a href="https://github.com/kuznetsoffandrey">Andrey Kuznetsov</a> · <a href="https://github.com/ai-alanov">Aibek Alanov</a></span></footer>

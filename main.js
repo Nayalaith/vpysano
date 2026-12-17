@@ -5,16 +5,30 @@ const select = (group, current) => {
   });
 };
 const cards = [
-  ['taxi_domoy', 'ДОМОЙ', 'Транспорт', 'Слово «Такси» на двери', 'taxi_domoy-before'],
-  ['atlas_metro', 'КАРТА МЕТРО', 'Обложки', 'Заголовок атласа', 'atlas_metro-before'],
-  ['sails_rom', 'НАЛИТЬ РОМУ!', 'Обложки', 'Заголовок книги', 'sails_rom-before'],
-  ['atlas_pivo', 'АТЛАС ПИВА', 'Обложки', 'Заголовок атласа', 'atlas_pivo-before'],
-  ['borsch-after', 'БОРЩ ДОМАШНИЙ', 'Этикетки', 'Надпись на бутылке', 'borsch-before'],
-  ['dentist_neboites', 'НЕ БОЙТЕСЬ', 'Вывески', 'Крупная строка на табличке', 'dentist_neboites-before'],
-  ['cola-after', 'КОЛА ХОЛОДНАЯ', 'Этикетки', 'Надпись на бутылке', 'cola-before'],
-  ['taxi_syuda', 'СЮДА', 'Транспорт', 'Слово «Такси» на двери', 'taxi_syuda-before'],
-  ['strugatskie_grimm', 'БРАТЬЯ ГРИММ', 'Обложки', 'Имена авторов на обложке', 'strugatskie_grimm-before'],
-  ['dentist_otkryto', 'ОТКРЫТО ВСЕГДА', 'Вывески', 'Крупная строка на табличке', 'dentist_otkryto-before'],
+  ["variety-b117", "СВЕЧИ", "Вывески", "Надпись «ЦВЕТЫ»", "variety-b117-before"],
+  ["variety-b223", "Аптека", "Вывески", "Надпись «Клиника»", "variety-b223-before"],
+  ["variety-b447", "ароматы и уход", "Вывески", "Надпись «парфюмерия-косметика»", "variety-b447-before"],
+  ["variety-b532", "ЛИНЗЫ", "Вывески", "Надпись «ОЧКИ»", "variety-b532-before"],
+  ["variety-b470", "КОНДИТЕРСКАЯ", "Вывески", "Надпись «ПЕКАРНЯ»", "variety-b470-before"],
+  ["variety-b322", "Тихая", "Вывески", "Надпись «Зеленая»", "variety-b322-before"],
+  ["variety-b506", "РЕМОНТ", "Вывески", "Надпись «АТЕЛЬЕ»", "variety-b506-before"],
+  ["variety-b126", "С СОБОЙ", "Вывески", "Надпись «ССОБОЙ»", "variety-b126-before"],
+  ["variety-b756", "ЛЕСНЫЕ", "Этикетки", "Надпись «ТАЕЖНЫЕ»", "variety-b756-before"],
+  ["variety-b807", "МИНДАЛЬНАЯ", "Этикетки", "Надпись «АРАХИСОВАЯ»", "variety-b807-before"],
+  ["gallery-kvass", "МОРС", "Этикетки", "Слово «КВАС» на банке", "gallery-kvass-before"],
+  ["gallery-sugar", "САХАРОК", "Этикетки", "Слово «САХАР» на пакете", "gallery-sugar-before"],
+  ["variety-b778", "СЛИВОЧНОЕ", "Этикетки", "Надпись «СЛАДКОСЛИВОЧНОЕ»", "variety-b778-before"],
+  ["borsch-after", "БОРЩ ДОМАШНИЙ", "Этикетки", "Надпись на бутылке", "borsch-before"],
+  ["variety-b406", "Малина", "Транспорт", "Надпись «Клюква»", "variety-b406-before"],
+  ["taxi_domoy", "ДОМОЙ", "Транспорт", "Слово «Такси» на двери", "taxi_domoy-before"],
+  ["gallery-bus", "ВОКЗАЛ", "Транспорт", "Указатель «ПАРК» на автобусе", "gallery-bus-before", true],
+  ["gallery-van", "ДОСТАВКА", "Транспорт", "Слово «ПОЧТА» на борту фургона", "gallery-van-before", true],
+  ["variety-b760", "ГВАРДЕЙЦА", "Обложки", "Надпись «МУШКЕТЕРА»", "variety-b760-before"],
+  ["variety-b793", "ЛАЗУРНОГО", "Обложки", "Надпись «ИЗУМРУДНОГО»", "variety-b793-before"],
+  ["variety-b802", "АСТРА", "Обложки", "Надпись «ТЕРРА»", "variety-b802-before"],
+  ["variety-b822", "ЛЕТНИЙ", "Обложки", "Надпись «ДЕТСКИЙ»", "variety-b822-before"],
+  ["variety-b784", "МОРО", "Обложки", "Надпись «МОЭМ»", "variety-b784-before"],
+  ["sails_rom", "НАЛИТЬ РОМУ!", "Обложки", "Заголовок книги", "sails_rom-before"],
 ];
 const gallery = document.querySelector('#gallery');
 const viewer = document.querySelector('#viewer');
@@ -23,7 +37,7 @@ const viewerOriginal = document.querySelector('#viewer-original');
 const viewerTitle = document.querySelector('#viewer-title');
 const renderGallery = (category) => {
   gallery.replaceChildren();
-  cards.filter(([, , group]) => !category || group === category).forEach(([name, title, , region, original]) => {
+  cards.filter(([, , group]) => !category || group === category).forEach(([name, title, , region, original, generated]) => {
     const card = document.createElement('button');
     card.type = 'button';
     card.className = 'tile';
@@ -50,7 +64,7 @@ const renderGallery = (category) => {
     const heading = document.createElement('strong');
     heading.textContent = `«${title}»`;
     const label = document.createElement('small');
-    label.textContent = region;
+    label.textContent = generated ? `${region} · Сгенерированный исходник` : region;
     copy.append(label, heading);
     card.append(pictures, copy);
     card.addEventListener('click', () => {
@@ -59,7 +73,7 @@ const renderGallery = (category) => {
       originalImage.alt = originalAlt;
       viewerImage.src = asset(name);
       viewerImage.alt = resultAlt;
-      viewerTitle.textContent = `${region} → «${title}»`;
+      viewerTitle.textContent = `${label.textContent} → «${title}»`;
       viewer.showModal();
     });
     gallery.append(card);
@@ -94,29 +108,133 @@ const scenes = [
   ['can', 'Банка во льду', 'ЛИМОН', ['01', 'ЛАЙМ'], ['04', 'ИМБИРЬ']],
   ['poster', 'Уличная афиша', 'КИНО / В ПАРКЕ', ['01', 'РОК / НА КРЫШЕ'], ['05', 'РИТМ / ГОРОДА']],
 ];
+// Text regions in normalized image coordinates.
+const textRegions = {
+  neon: [[0.10, 0.32, 0.95, 0.59]],
+  'neon-rain': [[0.23, 0.23, 0.80, 0.37]],
+  'neon-diner': [[0.18, 0.29, 0.84, 0.51]],
+  ornament: [[0.12, 0.41, 0.88, 0.68]],
+  can: [[0.25, 0.39, 0.74, 0.61]],
+  poster: [[0.095, 0.19, 0.91, 0.56], [0.095, 0.58, 0.91, 0.84]],
+};
 const sceneButtons = document.querySelector('#scene-pills');
-const frameButtons = document.querySelector('#frame-pills');
+const textButtons = document.querySelector('#text-pills');
 const sceneTitle = document.querySelector('#scene-title');
-const frameGrid = document.querySelector('#scene-frames');
-const frames = [...frameGrid.querySelectorAll('.scene-frame')];
-const frameLabels = ['Исходник', 'Вариант 1', 'Вариант 2'];
-frameLabels.forEach((label, index) => {
-  addChoice(frameButtons, label, index === 1, () => {
-    frameGrid.dataset.frame = index;
-  });
-});
-scenes.forEach(([scene, title, originalText, ...results], index) => {
-  addChoice(sceneButtons, title, index === 0, () => {
-    sceneTitle.textContent = title;
-    [['before', originalText], ...results].forEach(([variant, text], frameIndex) => {
-      const frame = frames[frameIndex];
-      const image = frame.querySelector('img');
-      image.src = asset(`feature-${scene}-${variant}`);
-      image.alt = `${title} с надписью «${text}»`;
-      frame.querySelector('strong').textContent = text;
+const originalFrame = document.querySelector('#scene-original');
+const originalText = document.querySelector('#original-text');
+const resultFrame = document.querySelector('#scene-result');
+const resultText = document.querySelector('#result-text');
+const noise = document.querySelector('#scene-noise');
+const noiseContext = noise.getContext('2d');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+let transition = null;
+let request = 0;
+
+const setFrame = (image, file, title, text) => {
+  image.src = file;
+  image.alt = `${title} с надписью «${text}»`;
+};
+
+const renderResult = (file, title, text) => {
+  setFrame(resultFrame, file, title, text);
+  resultText.textContent = text;
+};
+
+const paintNoise = (regions) => {
+  const density = window.devicePixelRatio || 1;
+  const width = Math.max(512, Math.round(resultFrame.clientWidth * density));
+  const height = Math.max(512, Math.round(resultFrame.clientHeight * density));
+  if (noise.width !== width || noise.height !== height) {
+    noise.width = width;
+    noise.height = height;
+  }
+  const feather = Math.max(1, Math.min(width, height) * 0.015);
+  const pixels = noiseContext.createImageData(width, height);
+  for (const [left, top, right, bottom] of regions) {
+    const x0 = Math.floor(left * width);
+    const y0 = Math.floor(top * height);
+    const x1 = Math.ceil(right * width);
+    const y1 = Math.ceil(bottom * height);
+    for (let y = y0; y < y1; y++) {
+      for (let x = x0; x < x1; x++) {
+        const offset = (y * width + x) * 4;
+        const tone = Math.random() * 255;
+        const edge = Math.min(x - x0, x1 - x - 1, y - y0, y1 - y - 1);
+        pixels.data[offset] = tone;
+        pixels.data[offset + 1] = tone;
+        pixels.data[offset + 2] = tone;
+        pixels.data[offset + 3] = 255 * Math.min(edge / feather, 1);
+      }
+    }
+  }
+  noiseContext.putImageData(pixels, 0, 0);
+};
+
+const cancelTransition = () => {
+  request += 1;
+  transition?.cancel();
+  transition = null;
+};
+
+const animateResult = async (scene, title, variant, text) => {
+  cancelTransition();
+  const current = request;
+  const file = asset(`feature-${scene}-${variant}`);
+  const preload = new Image();
+  preload.src = file;
+  try {
+    await preload.decode();
+  } catch {
+    // Let the image element handle decoding if decode() is unavailable.
+  }
+  if (current !== request) return;
+  if (reducedMotion.matches || !noiseContext || !noise.animate) {
+    renderResult(file, title, text);
+    return;
+  }
+
+  const regions = textRegions[scene];
+  paintNoise(regions);
+  try {
+    const build = noise.animate([{ opacity: 0 }, { opacity: 0.96 }], {
+      duration: 230, easing: 'ease-in', fill: 'forwards',
+    });
+    transition = build;
+    await build.finished;
+    if (current !== request) return;
+
+    renderResult(file, title, text);
+    paintNoise(regions);
+    transition = noise.animate([{ opacity: 0.96 }, { opacity: 0 }], {
+      duration: 380, easing: 'ease-out',
+    });
+    build.cancel();
+    await transition.finished;
+  } catch {
+    // A newer choice can interrupt either phase.
+  } finally {
+    if (current === request) transition = null;
+  }
+};
+
+const showScene = ([scene, title, before, ...results]) => {
+  cancelTransition();
+  sceneTitle.textContent = title;
+  setFrame(originalFrame, asset(`feature-${scene}-before`), title, before);
+  originalText.textContent = before;
+  const [first, text] = results[0];
+  renderResult(asset(`feature-${scene}-${first}`), title, text);
+  textButtons.replaceChildren();
+  results.forEach(([variant, text], index) => {
+    addChoice(textButtons, text, index === 0, () => {
+      animateResult(scene, title, variant, text);
     });
   });
+};
+scenes.forEach((scene, index) => {
+  addChoice(sceneButtons, scene[1], index === 0, () => showScene(scene));
 });
+showScene(scenes[0]);
 
 const models = [
   ['Вписано', 0.849, 0.958, 0.018, 6.420],

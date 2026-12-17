@@ -65,23 +65,38 @@ details a{color:var(--accent);text-decoration:underline;text-underline-offset:3p
 .showcase-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:14px}
 .showcase-head h2{font-size:clamp(27px,3.5vw,49px);margin:0 0 6px}
 .showcase-head p{color:var(--muted);line-height:1.45}
-.frame-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.frame-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,2vw,24px);align-items:start}
 .scene-frame{overflow:hidden;border-radius:15px;background:#ebe5fa}
-.scene-frame:first-child{background:#e9e4db}
+.frame-grid > .scene-frame{background:#e9e4db}
 .scene-frame img{aspect-ratio:1;height:auto}
 .scene-frame figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:6px 12px;flex-wrap:wrap;padding:12px 14px}
 .scene-frame figcaption span{font-size:14px;color:var(--muted)}
 .scene-frame figcaption strong{font-size:clamp(16px,1.8vw,24px);letter-spacing:-.03em}
-.frame-pills{display:none}
+.scene-image{position:relative;overflow:hidden}
+.scene-image canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}
+.text-pills{margin-top:12px}
+.text-pills button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:white}
+.demo-note{margin-top:8px;color:var(--muted);font-size:14px}
 .viewer-frames{display:flex;gap:8px;align-items:start}
 .viewer-frames figure{flex:1;min-width:0}
 .viewer-frames figcaption{padding:8px 10px 0;font-size:14px}
 @media(max-width:620px){
   #real-examples .gallery{grid-template-columns:1fr}
-  .frame-pills{display:flex;margin:10px 0}
-  .frame-grid{grid-template-columns:1fr}
-  .frame-grid[data-frame="0"] .scene-frame:not(:nth-child(1)),
-  .frame-grid[data-frame="1"] .scene-frame:not(:nth-child(2)),
-  .frame-grid[data-frame="2"] .scene-frame:not(:nth-child(3)){display:none}
+  .frame-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .text-pills button{min-height:44px}
   .scene-frame figcaption{padding:10px 12px}
 }
+
+.meme-section { background: #ede6fb; }
+.meme-card { border-top: 1px solid var(--rule); padding: 22px 0; }
+.meme-card h3 { margin: 0 0 5px; font-size: clamp(24px, 3.2vw, 40px); letter-spacing: -.045em; }
+.meme-text { color: var(--muted); line-height: 1.4; margin-bottom: 12px; }
+.meme-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(8px, 1.8vw, 20px); }
+.meme-pair figure { display: grid; align-content: start; overflow: hidden; min-width: 0; border-radius: 14px; background: #fff; }
+.meme-pair figcaption { padding: 9px 12px; font-weight: 700; font-size: 14px; }
+.meme-pair figure + figure figcaption { background: #deff65; }
+.meme-pair a { display: block; }
+.meme-pair img { display: block; width: 100%; height: auto; }
+.meme-pair .meme-detail { width: min(94%, 390px); margin: 10px auto; border-radius: 6px; }
+.meme-credit { color: var(--muted); margin-top: 8px; font-size: 13px; }
+.meme-credit a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
